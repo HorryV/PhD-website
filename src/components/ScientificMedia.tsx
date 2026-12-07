@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { FileText } from 'lucide-react';
 
 interface ScientificMediaProps {
@@ -28,6 +28,10 @@ export function ScientificMedia({
 }: ScientificMediaProps) {
   const [errored, setErrored] = useState(false);
   const patternId = useId();
+
+  useEffect(() => {
+    setErrored(false);
+  }, [src]);
 
   const showFallback = !src || errored;
 
